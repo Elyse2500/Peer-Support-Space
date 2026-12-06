@@ -55,6 +55,6 @@ An anonymous, safe health and wellbeing mobile application where young people ca
 
 ## Author
 
-- **Full Name**: [Your Full Name]
-- **Student ID**: [Your Student ID]
+- **Full Name**: Igihozo Elyse
+- **Student ID**: 26881
 - **Institution**: AUCA Innovation Center - Mobile Programming Capstone
