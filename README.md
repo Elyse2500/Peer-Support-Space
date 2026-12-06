@@ -12,7 +12,7 @@ An anonymous, safe health and wellbeing mobile application where young people ca
 
 ## Download
 
-[Download the APK](https://github.com/Elyse2500/Peer-Support-Space/releases/latest)
+[Download the APK (v1.0.0)](https://github.com/Elyse2500/Peer-Support-Space/releases/tag/v1.0.0)
 
 ## Features
 
