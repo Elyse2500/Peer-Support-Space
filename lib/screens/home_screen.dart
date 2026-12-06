@@ -174,7 +174,7 @@ class _HomeScreenState extends State<HomeScreen> {
               ),
               Text(
                 '${_rooms.length} rooms',
-                style: TextStyle(fontSize: 13, color: Colors.grey.shade600),
+                style: TextStyle(fontSize: 13, fontWeight: FontWeight.w600, color: Colors.grey.shade800),
               ),
             ],
           ),
@@ -207,7 +207,7 @@ class _HomeScreenState extends State<HomeScreen> {
             style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
           ),
           const SizedBox(height: 4),
-          const Text('Check back soon for new community rooms.', style: TextStyle(color: Colors.grey)),
+          const Text('Check back soon for new community rooms.', style: TextStyle(color: Colors.grey, fontWeight: FontWeight.w500)),
         ],
       ),
     );
@@ -262,7 +262,7 @@ class _HomeScreenState extends State<HomeScreen> {
                       user.isVerifiedListener
                           ? (user.isAdmin ? 'Admin / Listener' : 'Verified Peer Listener')
                           : 'Peer Member',
-                      style: TextStyle(fontSize: 12, color: Colors.grey.shade700),
+                      style: TextStyle(fontSize: 12.5, fontWeight: FontWeight.w600, color: Colors.grey.shade800),
                     ),
                   ],
                 ),
@@ -344,7 +344,7 @@ class _HomeScreenState extends State<HomeScreen> {
                     const SizedBox(height: 3),
                     Text(
                       room.description,
-                      style: TextStyle(fontSize: 12, color: Colors.grey.shade600),
+                      style: TextStyle(fontSize: 12.5, color: Colors.grey.shade800, height: 1.3),
                       maxLines: 2,
                       overflow: TextOverflow.ellipsis,
                     ),
@@ -359,9 +359,9 @@ class _HomeScreenState extends State<HomeScreen> {
                 children: [
                   Text(
                     '${room.postCount}',
-                    style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold, color: roomColor),
+                    style: const TextStyle(fontSize: 18, fontWeight: FontWeight.bold, color: Colors.black87),
                   ),
-                  Text('posts', style: TextStyle(fontSize: 11, color: Colors.grey.shade500)),
+                  Text('posts', style: TextStyle(fontSize: 11, fontWeight: FontWeight.w600, color: Colors.grey.shade700)),
                 ],
               ),
             ),
