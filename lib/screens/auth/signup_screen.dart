@@ -19,6 +19,7 @@ class _SignUpScreenState extends State<SignUpScreen> {
   final TextEditingController _confirmPasswordController = TextEditingController();
   String _generatedHandle = AppUser.generateAnonymousHandle();
   bool _obscurePassword = true;
+  bool _acceptedTerms = false;
 
   String? _validateEmail(String? value) {
     if (value == null || value.trim().isEmpty) {
@@ -203,7 +204,59 @@ class _SignUpScreenState extends State<SignUpScreen> {
                   ),
                   validator: _validateConfirmPassword,
                 ),
-                const SizedBox(height: 28),
+                const SizedBox(height: 16),
+
+                // Terms & Conditions acceptance
+                Row(
+                  crossAxisAlignment: CrossAxisAlignment.center,
+                  children: [
+                    Checkbox(
+                      value: _acceptedTerms,
+                      onChanged: (val) => setState(() => _acceptedTerms = val ?? false),
+                      activeColor: Theme.of(context).primaryColor,
+                    ),
+                    Expanded(
+                      child: GestureDetector(
+                        onTap: () => setState(() => _acceptedTerms = !_acceptedTerms),
+                        child: RichText(
+                          text: TextSpan(
+                            style: const TextStyle(fontSize: 13, color: Colors.black87),
+                            children: [
+                              const TextSpan(text: 'I agree to the '),
+                              TextSpan(
+                                text: 'Terms of Use',
+                                style: TextStyle(
+                                  color: Theme.of(context).primaryColor,
+                                  fontWeight: FontWeight.bold,
+                                  decoration: TextDecoration.underline,
+                                ),
+                              ),
+                              const TextSpan(text: ' and '),
+                              TextSpan(
+                                text: 'Privacy Policy',
+                                style: TextStyle(
+                                  color: Theme.of(context).primaryColor,
+                                  fontWeight: FontWeight.bold,
+                                  decoration: TextDecoration.underline,
+                                ),
+                              ),
+                              const TextSpan(text: ', and confirm I am 13 or older.'),
+                            ],
+                          ),
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
+                if (!_acceptedTerms)
+                  const Padding(
+                    padding: EdgeInsets.only(left: 12, top: 2),
+                    child: Text(
+                      'You must accept the terms to continue.',
+                      style: TextStyle(fontSize: 11, color: Colors.red),
+                    ),
+                  ),
+                const SizedBox(height: 16),
 
                 // Submit Button
                 SizedBox(
@@ -217,7 +270,7 @@ class _SignUpScreenState extends State<SignUpScreen> {
                         borderRadius: BorderRadius.circular(12),
                       ),
                     ),
-                    onPressed: appState.isLoading ? null : _submitSignUp,
+                    onPressed: appState.isLoading || !_acceptedTerms ? null : _submitSignUp,
                     child: appState.isLoading
                         ? const SizedBox(
                             width: 24,

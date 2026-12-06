@@ -84,6 +84,7 @@ class _HomeScreenState extends State<HomeScreen> {
           appBar: AppBar(
             title: const Text('Peer Support Space'),
             elevation: 0,
+            centerTitle: false,
             actions: [
               IconButton(
                 icon: const Icon(Icons.refresh),
@@ -158,19 +159,22 @@ class _HomeScreenState extends State<HomeScreen> {
     }
 
     return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         const CrisisBanner(),
-        _buildUserStatusHeader(activeUser),
-        const Padding(
-          padding: EdgeInsets.fromLTRB(16, 16, 16, 8),
+        if (activeUser != null) _buildUserStatusHeader(activeUser),
+        Padding(
+          padding: const EdgeInsets.fromLTRB(16, 12, 16, 6),
           child: Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
+              const Text(
+                'Topic Rooms',
+                style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
+              ),
               Text(
-                'Select a Topic Room',
-                style: TextStyle(
-                  fontSize: 18,
-                  fontWeight: FontWeight.bold,
-                ),
+                '${_rooms.length} rooms',
+                style: TextStyle(fontSize: 13, color: Colors.grey.shade600),
               ),
             ],
           ),
@@ -179,7 +183,7 @@ class _HomeScreenState extends State<HomeScreen> {
           child: _rooms.isEmpty
               ? _buildEmptyState()
               : ListView.builder(
-                  padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+                  padding: const EdgeInsets.fromLTRB(16, 4, 16, 80),
                   itemCount: _rooms.length,
                   itemBuilder: (context, index) {
                     final room = _rooms[index];
@@ -209,60 +213,67 @@ class _HomeScreenState extends State<HomeScreen> {
     );
   }
 
-  Widget _buildUserStatusHeader(AppUser? user) {
-    if (user == null) return const SizedBox.shrink();
-
+  Widget _buildUserStatusHeader(AppUser user) {
+    final color = Theme.of(context).primaryColor;
     return Container(
-      margin: const EdgeInsets.all(16),
-      padding: const EdgeInsets.all(16),
+      margin: const EdgeInsets.fromLTRB(16, 12, 16, 0),
+      padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
       decoration: BoxDecoration(
-        color: Theme.of(context).primaryColor.withValues(alpha: 0.08),
-        borderRadius: BorderRadius.circular(16),
-        border: Border.all(color: Theme.of(context).primaryColor.withValues(alpha: 0.2)),
+        color: color.withValues(alpha: 0.07),
+        borderRadius: BorderRadius.circular(14),
+        border: Border.all(color: color.withValues(alpha: 0.18)),
       ),
       child: Row(
         children: [
           AnonymousAvatar(
             avatarIndex: user.avatarIndex,
             handle: user.anonymousHandle,
-            radius: 24,
+            radius: 22,
             isVerifiedListener: user.isVerifiedListener,
           ),
-          const SizedBox(width: 16),
+          const SizedBox(width: 12),
           Expanded(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Row(
-                  children: [
-                    Text(
-                      user.anonymousHandle,
-                      style: const TextStyle(
-                        fontWeight: FontWeight.bold,
-                        fontSize: 16,
-                      ),
-                    ),
-                  ],
+                Text(
+                  user.anonymousHandle,
+                  style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 15),
+                  overflow: TextOverflow.ellipsis,
                 ),
                 const SizedBox(height: 2),
-                Text(
-                  user.isVerifiedListener
-                      ? (user.isAdmin ? 'Admin / Listener' : 'Verified Peer Listener')
-                      : 'Standard Peer Member',
-                  style: TextStyle(
-                    fontSize: 12,
-                    color: Colors.grey.shade700,
-                  ),
+                Row(
+                  children: [
+                    Icon(
+                      user.isAdmin
+                          ? Icons.admin_panel_settings
+                          : user.isVerifiedListener
+                              ? Icons.verified_user
+                              : Icons.person,
+                      size: 13,
+                      color: user.isAdmin
+                          ? Colors.deepPurple
+                          : user.isVerifiedListener
+                              ? Colors.teal
+                              : Colors.grey.shade600,
+                    ),
+                    const SizedBox(width: 4),
+                    Text(
+                      user.isVerifiedListener
+                          ? (user.isAdmin ? 'Admin / Listener' : 'Verified Peer Listener')
+                          : 'Peer Member',
+                      style: TextStyle(fontSize: 12, color: Colors.grey.shade700),
+                    ),
+                  ],
                 ),
               ],
             ),
           ),
           if (!user.isVerifiedListener)
-            ElevatedButton(
-              style: ElevatedButton.styleFrom(
-                backgroundColor: Colors.teal.shade700,
-                foregroundColor: Colors.white,
-                padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+            TextButton.icon(
+              style: TextButton.styleFrom(
+                foregroundColor: Colors.teal.shade700,
+                padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
               ),
               onPressed: () async {
                 final verified = await Navigator.push(
@@ -273,11 +284,10 @@ class _HomeScreenState extends State<HomeScreen> {
                     ),
                   ),
                 );
-                if (verified == true) {
-                  _loadData();
-                }
+                if (verified == true) _loadData();
               },
-              child: const Text('Become Listener', style: TextStyle(fontSize: 12)),
+              icon: const Icon(Icons.add, size: 16),
+              label: const Text('Become Listener', style: TextStyle(fontSize: 12)),
             ),
         ],
       ),
@@ -285,10 +295,12 @@ class _HomeScreenState extends State<HomeScreen> {
   }
 
   Widget _buildRoomCard(TopicRoom room) {
+    final roomColor = Color(room.colorValue);
     return Card(
       margin: const EdgeInsets.only(bottom: 12),
       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
       elevation: 2,
+      clipBehavior: Clip.antiAlias,
       child: InkWell(
         borderRadius: BorderRadius.circular(16),
         onTap: () {
@@ -302,52 +314,58 @@ class _HomeScreenState extends State<HomeScreen> {
             ),
           );
         },
-        child: Padding(
-          padding: const EdgeInsets.all(16.0),
-          child: Row(
-            children: [
-              Container(
-                padding: const EdgeInsets.all(12),
-                decoration: BoxDecoration(
-                  color: Color(room.colorValue).withValues(alpha: 0.15),
-                  shape: BoxShape.circle,
-                ),
-                child: Icon(
-                  _getRoomIcon(room.iconName),
-                  color: Color(room.colorValue),
-                  size: 28,
-                ),
+        child: Row(
+          children: [
+            Container(
+              width: 6,
+              height: 80,
+              color: roomColor,
+            ),
+            const SizedBox(width: 14),
+            Container(
+              padding: const EdgeInsets.all(10),
+              decoration: BoxDecoration(
+                color: roomColor.withValues(alpha: 0.12),
+                shape: BoxShape.circle,
               ),
-              const SizedBox(width: 16),
-              Expanded(
+              child: Icon(_getRoomIcon(room.iconName), color: roomColor, size: 26),
+            ),
+            const SizedBox(width: 14),
+            Expanded(
+              child: Padding(
+                padding: const EdgeInsets.symmetric(vertical: 14),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
                       room.name,
-                      style: const TextStyle(
-                        fontSize: 16,
-                        fontWeight: FontWeight.bold,
-                      ),
+                      style: const TextStyle(fontSize: 15, fontWeight: FontWeight.bold),
                     ),
-                    const SizedBox(height: 4),
+                    const SizedBox(height: 3),
                     Text(
                       room.description,
                       style: TextStyle(fontSize: 12, color: Colors.grey.shade600),
+                      maxLines: 2,
+                      overflow: TextOverflow.ellipsis,
                     ),
                   ],
                 ),
               ),
-              const SizedBox(width: 8),
-              Chip(
-                label: Text(
-                  '${room.postCount} posts',
-                  style: const TextStyle(fontSize: 11),
-                ),
-                backgroundColor: Colors.grey.shade100,
+            ),
+            Padding(
+              padding: const EdgeInsets.only(right: 14),
+              child: Column(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  Text(
+                    '${room.postCount}',
+                    style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold, color: roomColor),
+                  ),
+                  Text('posts', style: TextStyle(fontSize: 11, color: Colors.grey.shade500)),
+                ],
               ),
-            ],
-          ),
+            ),
+          ],
         ),
       ),
     );
