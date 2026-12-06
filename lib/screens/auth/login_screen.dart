@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import '../../providers/app_state_provider.dart';
 import '../home_screen.dart';
+import '../onboarding_disclaimer_screen.dart';
 import 'signup_screen.dart';
 
 class LoginScreen extends StatefulWidget {
@@ -53,7 +54,7 @@ class _LoginScreenState extends State<LoginScreen> {
       Navigator.pushReplacement(
         context,
         MaterialPageRoute(
-          builder: (context) => HomeScreen(repository: appState.repository),
+          builder: (context) => OnboardingDisclaimerScreen(repository: appState.repository),
         ),
       );
     } else {
@@ -76,7 +77,7 @@ class _LoginScreenState extends State<LoginScreen> {
       Navigator.pushReplacement(
         context,
         MaterialPageRoute(
-          builder: (context) => HomeScreen(repository: appState.repository),
+          builder: (context) => OnboardingDisclaimerScreen(repository: appState.repository),
         ),
       );
     }

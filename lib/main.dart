@@ -5,6 +5,7 @@ import 'repositories/firebase_repository.dart';
 import 'services/auth_service.dart';
 import 'providers/app_state_provider.dart';
 import 'screens/onboarding_disclaimer_screen.dart';
+import 'screens/auth/login_screen.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -57,7 +58,7 @@ class PeerSupportApp extends StatelessWidget {
           elevation: 0,
         ),
       ),
-      home: OnboardingDisclaimerScreen(repository: repository),
+      home: const LoginScreen(),
     );
   }
 }

@@ -3,6 +3,7 @@ import 'package:provider/provider.dart';
 import '../../providers/app_state_provider.dart';
 import '../../models/user_model.dart';
 import '../home_screen.dart';
+import '../onboarding_disclaimer_screen.dart';
 
 class SignUpScreen extends StatefulWidget {
   const SignUpScreen({super.key});
@@ -63,7 +64,7 @@ class _SignUpScreenState extends State<SignUpScreen> {
       Navigator.pushAndRemoveUntil(
         context,
         MaterialPageRoute(
-          builder: (context) => HomeScreen(repository: appState.repository),
+          builder: (context) => OnboardingDisclaimerScreen(repository: appState.repository),
         ),
         (route) => false,
       );

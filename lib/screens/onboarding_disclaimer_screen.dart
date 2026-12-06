@@ -28,10 +28,15 @@ class _OnboardingDisclaimerScreenState extends State<OnboardingDisclaimerScreen>
     setState(() => _isLoading = true);
 
     try {
-      final user = await widget.repository.signInAnonymously();
-      // Ensure handle is updated
-      final updatedUser = user.copyWith(anonymousHandle: _generatedHandle);
-      await widget.repository.updateUserProfile(updatedUser);
+      final currentUser = await widget.repository.getCurrentUser();
+      if (currentUser != null) {
+        final updatedUser = currentUser.copyWith(anonymousHandle: _generatedHandle);
+        await widget.repository.updateUserProfile(updatedUser);
+      } else {
+        final user = await widget.repository.signInAnonymously();
+        final updatedUser = user.copyWith(anonymousHandle: _generatedHandle);
+        await widget.repository.updateUserProfile(updatedUser);
+      }
 
       if (!mounted) return;
       Navigator.pushReplacement(
@@ -42,7 +47,7 @@ class _OnboardingDisclaimerScreenState extends State<OnboardingDisclaimerScreen>
       );
     } catch (e) {
       ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text('Sign in error: $e')),
+        SnackBar(content: Text('Error: $e')),
       );
     } finally {
       if (mounted) setState(() => _isLoading = false);
